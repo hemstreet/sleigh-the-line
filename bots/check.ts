@@ -44,7 +44,10 @@ function staysSane(shift: number): boolean {
       bot.think();
       game.step();
       const isFine =
-        Math.abs(game.x) <= ROAD.half && game.squad >= 0 && game.squad <= SQUAD.most && game.level > 0;
+        Math.abs(game.x) <= ROAD.half &&
+        game.squad >= 0 &&
+        game.squad <= SQUAD.most &&
+        game.level > 0;
       if (!isFine) return false;
       for (let i = 0; i < game.foes; i++) {
         if (!Number.isFinite(game.foeX[i] + game.foeD[i] + game.foeHealth[i])) return false;

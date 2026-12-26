@@ -35,8 +35,11 @@ export function overtimeRound(round: number, random: () => number): Beat[] {
   if (round > 3 && round % 3 === 0) beats.push({ at: at + 6.5, giant: 0 });
   if (round % 4 === 2) beats.push({ at: at + 4, crate: grown, side: -side });
   if (round > 1) beats.push({ at: at + 7, crowd: size, side: 0, wide: 3.8 });
+  // The Regional Manager looks in every now and then.
+  if (round % 7 === 6) beats.push({ at: at + 8, boss: true });
   return beats;
 }
 
 /** How tough everybody is after so many seconds. */
-export const overtimeTough = (seconds: number): number => 2.4 + seconds * 0.05 + (seconds / 38) ** 2;
+export const overtimeTough = (seconds: number): number =>
+  2.4 + seconds * 0.05 + (seconds / 38) ** 2;

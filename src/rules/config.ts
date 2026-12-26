@@ -123,6 +123,8 @@ export const FROZEN = { seconds: 1.4, damage: 2, again: 1.7 };
 
 export const GATES = {
   speed: 6.2,
+  /** How far away the first pair of a shift is. */
+  first: 27,
   /** Rate added by one "Coffee". */
   coffee: 0.22,
   /** Seconds of full fire that take a gate from its lowest number to its highest. */

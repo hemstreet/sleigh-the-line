@@ -75,6 +75,8 @@ export function shape(count: number): { columns: number; rows: number; half: num
 
 export const OVERTIME = SHIFTS.length;
 
+const OVERTIME_BOSS = 0.55;
+
 export type Options = {
   shift: number;
   seed: number;
@@ -288,7 +290,8 @@ export class Game {
       const [one, other] = beat.gates;
       const pair: [Offer, Offer] = this.random() < 0.5 ? [one, other] : [other, one];
       this.gates = [{ ...pair[0] }, { ...pair[1] }];
-      this.gateD = far;
+      // Nobody waits for the very first pair.
+      this.gateD = this.time < 1 ? GATES.first : far;
       this.emit(EVENT.gates, 0, far);
     } else if ('crowd' in beat) {
       const middle = beat.side * this.mirror * 2.2;
@@ -314,8 +317,13 @@ export class Game {
     } else if ('crate' in beat) {
       const i = this.add(CRATE, beat.side * this.mirror * 2.6, far);
       if (i >= 0) this.foeAim[i] = beat.crate;
-    } else {
+    } else if (this.boss < 0) {
       this.boss = this.add(BOSS, 0, far);
+      // In overtime everybody is much tougher by now. He would never leave.
+      if (this.shift === OVERTIME && this.boss >= 0) {
+        this.foeHealth[this.boss] *= OVERTIME_BOSS;
+        this.foeFull[this.boss] *= OVERTIME_BOSS;
+      }
       this.bossWait = NUTCRACKER.every;
       this.emit(EVENT.bossHere);
     }
@@ -743,4 +751,3 @@ export function dice(seed: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
