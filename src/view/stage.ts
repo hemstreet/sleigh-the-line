@@ -1,7 +1,7 @@
 // Puts the picture together: camera, light, road, squad, horde and gates, and what every event looks like.
 import * as THREE from 'three';
 import { BOSS, CRATE, GATES, GIANT, NUTCRACKER, SLED, SOLDIER, TOOLS } from '../rules/config.ts';
-import { EVENT, type Event, type Game } from '../rules/game.ts';
+import { EVENT, OVERTIME, type Event, type Game } from '../rules/game.ts';
 import { Effects } from './effects.ts';
 import { Gates } from './gates.ts';
 import { Horde } from './horde.ts';
@@ -187,7 +187,12 @@ export class Stage {
   }
 
   draw(game: Game, wasX: number, between: number, seconds: number, isMarching: boolean): void {
-    const isReview = game.boss >= 0 && game.foeD[game.boss] < NUTCRACKER.arrives + 1;
+    // The road stops for the boss, but not before the last gates are out of the picture. Overtime never stops.
+    const isReview =
+      game.shift !== OVERTIME &&
+      game.boss >= 0 &&
+      game.foeD[game.boss] < NUTCRACKER.arrives + 1 &&
+      !this.gates.isVisible;
     const goal = isMarching && !isReview ? 1 : 0;
     this.march += (goal - this.march) * (1 - Math.exp(-seconds * 5));
     const rollBy = GATES.speed * this.march * seconds;

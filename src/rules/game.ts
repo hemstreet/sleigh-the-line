@@ -75,7 +75,7 @@ export function shape(count: number): { columns: number; rows: number; half: num
 
 export const OVERTIME = SHIFTS.length;
 
-const OVERTIME_BOSS = 0.55;
+const OVERTIME_BOSS = 0.22;
 
 export type Options = {
   shift: number;

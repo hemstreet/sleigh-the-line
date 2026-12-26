@@ -179,6 +179,10 @@ export class Gates {
     scene.add(this.group);
   }
 
+  get isVisible(): boolean {
+    return this.group.visible;
+  }
+
   reset(): void {
     this.shown = -1;
     this.gone = -1;

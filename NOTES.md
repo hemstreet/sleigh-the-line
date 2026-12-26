@@ -24,7 +24,8 @@ is fun.
 | 5 Bulk order | 70 s | 46 | 86% | 97% | 13% | 1% |
 | 6 Performance review | 68 s | 80 | 82% | 99% | 8% | 18% |
 
-Overtime: a beginner lasts 115 s, doing nothing 44 s.
+Overtime: a beginner lasts about 117 s, doing nothing 44 s. The Nutcracker looks in at about 68 s and every 70 s after that. Half of the practised
+bots beat him the first time, about one in eight the second time (`node bots/boss.ts`).
 
 Known weak spot: on shift 4 the gates matter little, even the worse ones win often. There it is about dodging.
 
