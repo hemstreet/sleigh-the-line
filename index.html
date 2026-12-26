@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Sleigh the Line" />
+    <meta name="theme-color" content="#0b0d24" />
+    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="Walk your elves through the right gates, collect worse and worse tools, and hold the road against a horde of gingerbread. A darkly silly Christmas game for your phone."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sleigh the Line" />
+    <meta
+      property="og:description"
+      content="Walk your elves through the right gates, collect worse and worse tools, and hold the road against a horde of gingerbread. A darkly silly Christmas game for your phone."
+    />
+    <meta property="og:url" content="https://hemstreet.github.io/sleigh-the-line/" />
+    <meta property="og:image" content="https://hemstreet.github.io/sleigh-the-line/preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Made with three.js, copyright 2010-2026 three.js authors, MIT licence: https://github.com/mrdoob/three.js/blob/dev/LICENSE -->
+    <title>Sleigh the Line</title>
+    <script type="module" crossorigin src="./assets/index-DJ_RWccu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BaNkJPxl.css">
+  </head>
+  <body>
+    <div id="game">
+      <canvas id="view"></canvas>
+      <div id="count" hidden><b></b></div>
+      <div id="tags"></div>
+      <div id="hud" hidden>
+        <button id="pause" aria-label="Pause"><i></i><i></i></button>
+        <div id="track">
+          <div id="label"><span></span><span></span></div>
+          <div id="rail"><div id="fill"></div></div>
+        </div>
+      </div>
+      <div id="hint" class="off" role="status"></div>
+      <div id="hand" hidden></div>
+      <div id="screen"></div>
+      <pre id="stats" hidden></pre>
+    </div>
+  </body>
+</html>
